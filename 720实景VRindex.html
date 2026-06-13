@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周宁后洋村 720° VR 全景影像</title>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #0d1b2a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease;
+        }
+        #loading-screen.hidden { opacity: 0; pointer-events: none; }
+
+        .loading-title {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            margin-bottom: 0.5rem;
+            color: #e0e0e0;
+        }
+        .loading-subtitle {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+            letter-spacing: 0.15em;
+        }
+        .loading-bar-container {
+            width: 300px;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .loading-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        .loading-percent {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+
+        /* WebGL Canvas */
+        #panorama-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+        }
+
+        /* CSS Fallback Viewer */
+        #css-viewer {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            overflow: hidden;
+            cursor: grab;
+        }
+        #css-viewer:active { cursor: grabbing; }
+
+        #css-panorama {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: center center;
+            transition: none;
+            will-change: transform;
+            min-width: 100%;
+            min-height: 100%;
+        }
+
+        /* Header */
+        .header-bar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 60px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 100;
+            pointer-events: none;
+        }
+        .header-bar > * { pointer-events: auto; }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        .brand-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+        }
+        .vr-badge {
+            background: rgba(39, 174, 96, 0.2);
+            border: 1px solid rgba(39, 174, 96, 0.4);
+            color: #2ecc71;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Scene Info */
+        .scene-info {
+            position: fixed;
+            bottom: 110px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 16px 28px;
+            z-index: 100;
+            text-align: center;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            max-width: 500px;
+        }
+        .scene-info.visible { opacity: 1; }
+        .scene-info-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+        .scene-info-desc {
+            font-size: 0.8rem;
+            color: #bdc3c7;
+            line-height: 1.5;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            padding: 16px 24px 24px;
+            background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+            z-index: 100;
+        }
+        .nav-label {
+            font-size: 0.7rem;
+            color: #7f8c8d;
+            text-align: center;
+            margin-bottom: 12px;
+            letter-spacing: 0.2em;
+        }
+        .nav-thumbs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .nav-thumbs::-webkit-scrollbar { display: none; }
+
+        .nav-thumb {
+            flex-shrink: 0;
+            width: 72px;
+            height: 48px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            opacity: 0.6;
+        }
+        .nav-thumb:hover { opacity: 0.9; transform: translateY(-2px); }
+        .nav-thumb.active {
+            border-color: #2ecc71;
+            opacity: 1;
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.3);
+        }
+        .nav-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .nav-thumb-num {
+            position: absolute;
+            bottom: 2px;
+            right: 4px;
+            font-size: 0.55rem;
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 100;
+        }
+        .ctrl-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            user-select: none;
+        }
+        .ctrl-btn:hover {
+            background: rgba(39, 174, 96, 0.3);
+            border-color: rgba(39, 174, 96, 0.5);
+        }
+        .ctrl-btn.active { background: rgba(39, 174, 96, 0.4); border-color: #2ecc71; }
+
+        /* Compass */
+        .compass {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            z-index: 100;
+        }
+        .compass-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .compass-needle {
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(180deg, #e74c3c 50%, #ecf0f1 50%);
+            border-radius: 1px;
+            transition: transform 0.15s ease-out;
+            transform-origin: center center;
+        }
+        .compass-label {
+            position: absolute;
+            font-size: 0.5rem;
+            font-weight: bold;
+        }
+        .compass-label.n { top: 2px; left: 50%; transform: translateX(-50%); color: #e74c3c; }
+        .compass-label.s { bottom: 2px; left: 50%; transform: translateX(-50%); color: #95a5a6; }
+        .compass-label.e { right: 4px; top: 50%; transform: translateY(-50%); color: #95a5a6; }
+        .compass-label.w { left: 4px; top: 50%; transform: translateY(-50%); color: #95a5a6; }
+
+        /* Help hint */
+        .help-hint {
+            position: fixed;
+            bottom: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-size: 0.75rem;
+            color: #bdc3c7;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            white-space: nowrap;
+        }
+        .help-hint.visible { opacity: 1; }
+
+        /* Scene counter */
+        .scene-counter {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 8px 16px;
+            z-index: 100;
+            font-size: 0.8rem;
+            color: #bdc3c7;
+        }
+        .scene-counter .current { color: #2ecc71; font-weight: 600; font-size: 1rem; }
+        .scene-counter .total { color: #7f8c8d; }
+
+        /* Transition overlay */
+        .transition-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #000;
+            z-index: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .transition-overlay.active { opacity: 1; }
+
+        /* Vignette overlay for immersion */
+        .vignette {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.4) 100%);
+        }
+
+        @media (max-width: 768px) {
+            .header-bar { padding: 0 16px; height: 50px; }
+            .brand-text { font-size: 0.9rem; }
+            .vr-badge { display: none; }
+            .nav-thumb { width: 56px; height: 38px; }
+            .controls { right: 10px; }
+            .ctrl-btn { width: 38px; height: 38px; font-size: 1rem; }
+            .compass { width: 44px; height: 44px; top: 64px; right: 10px; }
+            .scene-info { max-width: 90%; bottom: 120px; padding: 12px 20px; }
+            .loading-title { font-size: 1.5rem; }
+            .scene-counter { top: 64px; left: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="loading-screen">
+    <div class="loading-title">周宁后洋村</div>
+    <div class="loading-subtitle">720° VR 全景影像</div>
+    <div class="loading-bar-container">
+        <div class="loading-bar" id="loading-bar"></div>
+    </div>
+    <div class="loading-percent" id="loading-percent">加载中...</div>
+</div>
+
+<div class="transition-overlay" id="transition-overlay"></div>
+<div class="vignette"></div>
+
+<div class="header-bar">
+    <div class="brand">
+        <div class="brand-icon">&#127807;</div>
+        <span class="brand-text">生态周宁 · 后洋村</span>
+    </div>
+    <span class="vr-badge">720° VR</span>
+</div>
+
+<div class="scene-counter">
+    <span class="current" id="counter-current">1</span>
+    <span class="total"> / 8</span>
+</div>
+
+<div class="compass">
+    <div class="compass-ring">
+        <span class="compass-label n">N</span>
+        <span class="compass-label s">S</span>
+        <span class="compass-label e">E</span>
+        <span class="compass-label w">W</span>
+        <div class="compass-needle" id="compass-needle"></div>
+    </div>
+</div>
+
+<div class="controls">
+    <div class="ctrl-btn" id="btn-zoom-in" title="放大">+</div>
+    <div class="ctrl-btn" id="btn-zoom-out" title="缩小">&minus;</div>
+    <div class="ctrl-btn" id="btn-autorotate" title="自动旋转">&#8635;</div>
+    <div class="ctrl-btn" id="btn-fullscreen" title="全屏">&#9974;</div>
+</div>
+
+<div class="scene-info" id="scene-info">
+    <div class="scene-info-title" id="scene-info-title"></div>
+    <div class="scene-info-desc" id="scene-info-desc"></div>
+</div>
+
+<div class="help-hint" id="help-hint">拖拽旋转 · 滚轮缩放 · 点击缩略图或方向键切换场景</div>
+
+<div class="bottom-nav">
+    <div class="nav-label">场景导航</div>
+    <div class="nav-thumbs" id="nav-thumbs"></div>
+</div>
+
+<!-- WebGL Canvas (primary) -->
+<canvas id="panorama-canvas"></canvas>
+
+<!-- CSS Fallback Viewer -->
+<div id="css-viewer">
+    <img id="css-panorama" src="" alt="全景">
+</div>
+
+<script>
+(function() {
+    var scenes = [
+        { image: 'images/1.jpg', title: '后洋村全景鸟瞰', desc: '从空中俯瞰后洋村，传统建筑与苍翠山林交相辉映，展现生态宜居的美丽乡村画卷。' },
+        { image: 'images/2.jpg', title: '现代农业产业园', desc: '温室大棚与加工设施错落有致，体现后洋村产业兴旺、现代农业蓬勃发展的活力。' },
+        { image: 'images/3.jpg', title: '七彩村落风貌', desc: '色彩斑斓的民居依山而建，彩虹步道蜿蜒其间，构成一幅生动的田园风光图。' },
+        { image: 'images/4.jpg', title: '生态教育基地', desc: '"三库"生态文明实践基地，红色文化教育与绿色生态理念在此交融传承。' },
+        { image: 'images/5.jpg', title: '梯田山居', desc: '层层梯田环抱村落，远山含黛、云雾缭绕，尽显高山农耕文化之美。' },
+        { image: 'images/6.jpg', title: '林海云径', desc: '杉木参天、绿荫如盖，穿行于林间步道，感受天然氧吧的清凉与宁静。' },
+        { image: 'images/7.jpg', title: '观景平台远眺', desc: '立于山间观景台，群山连绵、天高云淡，周宁壮美山水尽收眼底。' },
+        { image: 'images/8.jpg', title: '黄振芳林场', desc: '黄振芳家庭林场纪念碑矗立于杉木林中，见证几代人植树造林的绿色传承。' }
+    ];
+
+    var currentIndex = 0;
+    var textures = [];
+    var images = [];
+    var useWebGL = false;
+    var sphere, scene, camera, renderer;
+    var isUserInteracting = false;
+    var lon = 0, lat = 0, fov = 75;
+    var onPointerDownLon = 0, onPointerDownLat = 0;
+    var onPointerDownMouseX = 0, onPointerDownMouseY = 0;
+    var autoRotateEnabled = false;
+    var autoRotateSpeed = 0.08;
+    var momentumLon = 0, momentumLat = 0;
+    var lastMoveTime = 0;
+    var isTransitioning = false;
+    var cssScale = 1.5;
+    var cssX = 0, cssY = 0;
+
+    // ---- Navigation ----
+    function buildNavigation() {
+        var container = document.getElementById('nav-thumbs');
+        scenes.forEach(function(s, i) {
+            var thumb = document.createElement('div');
+            thumb.className = 'nav-thumb' + (i === 0 ? ' active' : '');
+            thumb.innerHTML = '<img src="' + s.image + '" alt="' + s.title + '"><span class="nav-thumb-num">' + (i + 1) + '</span>';
+            thumb.addEventListener('click', function() { switchScene(i); });
+            container.appendChild(thumb);
+        });
+    }
+
+    // ---- Try WebGL ----
+    function tryWebGL() {
+        try {
+            var canvas = document.createElement('canvas');
+            var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+            if (gl) {
+                useWebGL = true;
+                initThreeJS();
+                preloadImages();
+            } else {
+                useWebGL = false;
+                initCSSViewer();
+            }
+        } catch(e) {
+            useWebGL = false;
+            initCSSViewer();
+        }
+    }
+
+    // ---- Three.js ----
+    function initThreeJS() {
+        var canvas = document.getElementById('panorama-canvas');
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(fov, window.innerWidth / window.innerHeight, 0.1, 1100);
+
+        var geometry = new THREE.SphereGeometry(500, 60, 40);
+        geometry.scale(-1, 1, 1);
+
+        var material = new THREE.MeshBasicMaterial({ color: 0x111111 });
+        sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+
+        try {
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        } catch(e) {
+            useWebGL = false;
+            document.getElementById('panorama-canvas').style.display = 'none';
+            initCSSViewer();
+            return;
+        }
+
+        window.addEventListener('resize', function() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    }
+
+    function preloadImages() {
+        var loader = new THREE.TextureLoader();
+        var totalLoaded = 0;
+
+        scenes.forEach(function(s, i) {
+            loader.load(s.image,
+                function(texture) {
+                    if (texture.colorSpace !== undefined) texture.colorSpace = THREE.SRGBColorSpace;
+                    textures[i] = texture;
+                    totalLoaded++;
+                    updateLoading(Math.round(totalLoaded / scenes.length * 100));
+                    if (totalLoaded === 1) {
+                        sphere.material.map = textures[0];
+                        sphere.material.color.set(0xffffff);
+                        sphere.material.needsUpdate = true;
+                        hideLoading();
+                        showSceneInfo(0);
+                    }
+                },
+                undefined,
+                function(err) {
+                    console.error('Failed:', s.image);
+                    totalLoaded++;
+                    updateLoading(Math.round(totalLoaded / scenes.length * 100));
+                }
+            );
+        });
+    }
+
+    // ---- CSS Fallback Viewer ----
+    function initCSSViewer() {
+        document.getElementById('panorama-canvas').style.display = 'none';
+        var cssViewer = document.getElementById('css-viewer');
+        cssViewer.style.display = 'block';
+
+        var totalLoaded = 0;
+        scenes.forEach(function(s, i) {
+            var img = new Image();
+            img.onload = function() {
+                images[i] = img;
+                totalLoaded++;
+                updateLoading(Math.round(totalLoaded / scenes.length * 100));
+                if (totalLoaded === 1) {
+                    showCSSPanorama(0);
+                    hideLoading();
+                    showSceneInfo(0);
+                }
+            };
+            img.onerror = function() {
+                totalLoaded++;
+                updateLoading(Math.round(totalLoaded / scenes.length * 100));
+            };
+            img.src = s.image;
+        });
+    }
+
+    function showCSSPanorama(index) {
+        var img = document.getElementById('css-panorama');
+        img.src = scenes[index].image;
+        updateCSSTransform();
+    }
+
+    function updateCSSTransform() {
+        var img = document.getElementById('css-panorama');
+        if (!img) return;
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var iw = img.naturalWidth || vw;
+        var ih = img.naturalHeight || vh;
+        var scale = cssScale * Math.max(vw / iw, vh / ih) * 1.8;
+        var tx = cssX * scale * 0.5;
+        var ty = cssY * scale * 0.5;
+        img.style.width = iw + 'px';
+        img.style.height = ih + 'px';
+        img.style.transform = 'translate(calc(-50% + ' + tx + 'px), calc(-50% + ' + ty + 'px)) scale(' + scale + ')';
+    }
+
+    // ---- Loading ----
+    function updateLoading(percent) {
+        document.getElementById('loading-bar').style.width = percent + '%';
+        document.getElementById('loading-percent').textContent = percent + '%';
+    }
+
+    function hideLoading() {
+        setTimeout(function() {
+            document.getElementById('loading-screen').classList.add('hidden');
+        }, 400);
+    }
+
+    // ---- Scene switching ----
+    function switchScene(index) {
+        if (index === currentIndex || isTransitioning) return;
+
+        if (useWebGL && !textures[index]) return;
+        if (!useWebGL && !images[index]) return;
+
+        isTransitioning = true;
+        var overlay = document.getElementById('transition-overlay');
+        overlay.classList.add('active');
+
+        setTimeout(function() {
+            currentIndex = index;
+            if (useWebGL) {
+                sphere.material.map = textures[index];
+                sphere.material.needsUpdate = true;
+            } else {
+                showCSSPanorama(index);
+            }
+
+            var thumbs = document.querySelectorAll('.nav-thumb');
+            for (var i = 0; i < thumbs.length; i++) {
+                thumbs[i].classList.toggle('active', i === index);
+            }
+            document.getElementById('counter-current').textContent = index + 1;
+            showSceneInfo(index);
+
+            setTimeout(function() {
+                overlay.classList.remove('active');
+                isTransitioning = false;
+            }, 400);
+        }, 400);
+    }
+
+    // ---- Scene info ----
+    function showSceneInfo(index) {
+        var info = document.getElementById('scene-info');
+        document.getElementById('scene-info-title').textContent = scenes[index].title;
+        document.getElementById('scene-info-desc').textContent = scenes[index].desc;
+        info.classList.add('visible');
+        clearTimeout(info._timer);
+        info._timer = setTimeout(function() { info.classList.remove('visible'); }, 4500);
+    }
+
+    // ---- Controls ----
+    function setupControls() {
+        document.getElementById('btn-zoom-in').addEventListener('click', function() {
+            if (useWebGL) {
+                fov = Math.max(30, fov - 8);
+                camera.fov = fov;
+                camera.updateProjectionMatrix();
+            } else {
+                cssScale = Math.min(4, cssScale + 0.3);
+                updateCSSTransform();
+            }
+        });
+
+        document.getElementById('btn-zoom-out').addEventListener('click', function() {
+            if (useWebGL) {
+                fov = Math.min(100, fov + 8);
+                camera.fov = fov;
+                camera.updateProjectionMatrix();
+            } else {
+                cssScale = Math.max(0.8, cssScale - 0.3);
+                updateCSSTransform();
+            }
+        });
+
+        document.getElementById('btn-autorotate').addEventListener('click', function() {
+            autoRotateEnabled = !autoRotateEnabled;
+            this.classList.toggle('active', autoRotateEnabled);
+        });
+
+        document.getElementById('btn-fullscreen').addEventListener('click', function() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(function(){});
+            } else {
+                document.exitFullscreen().catch(function(){});
+            }
+        });
+    }
+
+    // ---- Events ----
+    function setupEvents() {
+        var target = useWebGL ? document.getElementById('panorama-canvas') : document.getElementById('css-viewer');
+
+        target.addEventListener('pointerdown', function(e) {
+            isUserInteracting = true;
+            onPointerDownMouseX = e.clientX;
+            onPointerDownMouseY = e.clientY;
+            onPointerDownLon = lon;
+            onPointerDownLat = lat;
+            momentumLon = 0;
+            momentumLat = 0;
+        });
+
+        target.addEventListener('pointermove', function(e) {
+            if (!isUserInteracting) return;
+            var dx = e.clientX - onPointerDownMouseX;
+            var dy = e.clientY - onPointerDownMouseY;
+            if (useWebGL) {
+                lon = onPointerDownLon - dx * 0.15;
+                lat = onPointerDownLat + dy * 0.15;
+            } else {
+                cssX = -dx * 0.5;
+                cssY = dy * 0.5;
+                updateCSSTransform();
+            }
+            momentumLon = -dx * 0.002;
+            momentumLat = dy * 0.002;
+            lastMoveTime = Date.now();
+        });
+
+        target.addEventListener('pointerup', function() { isUserInteracting = false; });
+        target.addEventListener('pointerleave', function() { isUserInteracting = false; });
+
+        target.addEventListener('wheel', function(e) {
+            e.preventDefault();
+            if (useWebGL) {
+                fov += e.deltaY * 0.05;
+                fov = Math.max(30, Math.min(100, fov));
+                camera.fov = fov;
+                camera.updateProjectionMatrix();
+            } else {
+                cssScale += e.deltaY * -0.001;
+                cssScale = Math.max(0.8, Math.min(4, cssScale));
+                updateCSSTransform();
+            }
+        }, { passive: false });
+
+        // Touch pinch zoom for CSS mode
+        var lastTouchDist = 0;
+        target.addEventListener('touchstart', function(e) {
+            if (e.touches.length === 2) {
+                var dx = e.touches[0].clientX - e.touches[1].clientX;
+                var dy = e.touches[0].clientY - e.touches[1].clientY;
+                lastTouchDist = Math.sqrt(dx * dx + dy * dy);
+            }
+        }, { passive: true });
+
+        target.addEventListener('touchmove', function(e) {
+            if (e.touches.length === 2) {
+                var dx = e.touches[0].clientX - e.touches[1].clientX;
+                var dy = e.touches[0].clientY - e.touches[1].clientY;
+                var dist = Math.sqrt(dx * dx + dy * dy);
+                var delta = lastTouchDist - dist;
+                if (useWebGL) {
+                    fov += delta * 0.1;
+                    fov = Math.max(30, Math.min(100, fov));
+                    camera.fov = fov;
+                    camera.updateProjectionMatrix();
+                } else {
+                    cssScale += delta * 0.005;
+                    cssScale = Math.max(0.8, Math.min(4, cssScale));
+                    updateCSSTransform();
+                }
+                lastTouchDist = dist;
+            }
+        }, { passive: true });
+
+        // Keyboard
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                switchScene((currentIndex + 1) % scenes.length);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                switchScene((currentIndex - 1 + scenes.length) % scenes.length);
+            } else if (e.key === 'f' || e.key === 'F') {
+                if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function(){});
+                else document.exitFullscreen().catch(function(){});
+            }
+        });
+
+        // Resize for CSS mode
+        window.addEventListener('resize', function() {
+            if (!useWebGL) updateCSSTransform();
+        });
+    }
+
+    // ---- Animation ----
+    function animate() {
+        requestAnimationFrame(animate);
+
+        if (autoRotateEnabled && !isUserInteracting) {
+            if (useWebGL) {
+                lon += autoRotateSpeed;
+            } else {
+                cssX -= 0.5;
+                updateCSSTransform();
+            }
+        }
+
+        if (!isUserInteracting) {
+            var elapsed = Date.now() - lastMoveTime;
+            if (elapsed < 200 && (Math.abs(momentumLon) > 0.0001 || Math.abs(momentumLat) > 0.0001)) {
+                if (useWebGL) {
+                    lon += momentumLon;
+                    lat += momentumLat;
+                } else {
+                    cssX += momentumLon * 100;
+                    cssY -= momentumLat * 100;
+                    updateCSSTransform();
+                }
+                momentumLon *= 0.95;
+                momentumLat *= 0.95;
+            }
+        }
+
+        if (useWebGL) {
+            lat = Math.max(-85, Math.min(85, lat));
+            var phi = THREE.MathUtils.degToRad(90 - lat);
+            var theta = THREE.MathUtils.degToRad(lon);
+            var target = new THREE.Vector3(
+                500 * Math.sin(phi) * Math.cos(theta),
+                500 * Math.cos(phi),
+                500 * Math.sin(phi) * Math.sin(theta)
+            );
+            camera.lookAt(target);
+            renderer.render(scene, camera);
+        }
+
+        var needle = document.getElementById('compass-needle');
+        if (needle) {
+            var angle = useWebGL ? lon : -cssX * 0.3;
+            needle.style.transform = 'rotate(' + (angle % 360) + 'deg)';
+        }
+    }
+
+    // ---- Help hint ----
+    function showHelpHint() {
+        var hint = document.getElementById('help-hint');
+        setTimeout(function() { hint.classList.add('visible'); }, 2000);
+        setTimeout(function() { hint.classList.remove('visible'); }, 7000);
+    }
+
+    // ---- Init ----
+    buildNavigation();
+    setupControls();
+    tryWebGL();
+    setupEvents();
+    animate();
+    showHelpHint();
+})();
+</script>
+</body>
+</html>

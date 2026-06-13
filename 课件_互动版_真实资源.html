@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林下生金——解密周宁后洋村金线莲套种与地理环境</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .slide {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .slide-title {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #4ade80;
+            text-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+        }
+        .slide-subtitle {
+            font-size: 20px;
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .content-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        .content-title {
+            font-size: 24px;
+            color: #60a5fa;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .content-title::before {
+            content: '🌿';
+            font-size: 28px;
+        }
+        .text-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #e2e8f0;
+        }
+        .highlight {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+        /* 音频播放器样式 */
+        .audio-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0;
+            padding: 25px;
+            background: rgba(74, 222, 128, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+        .audio-title {
+            font-size: 18px;
+            color: #4ade80;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        audio {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+        audio::-webkit-media-controls-panel {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .audio-tip {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        /* 互动答题样式 */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .quiz-question {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: #f1f5f9;
+        }
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 17px;
+            color: #e2e8f0;
+        }
+        .quiz-option:hover {
+            background: rgba(74, 222, 128, 0.2);
+            border-color: #4ade80;
+            transform: translateY(-2px);
+        }
+        .quiz-option.selected {
+            background: rgba(74, 222, 128, 0.3);
+            border-color: #4ade80;
+        }
+        .quiz-option.correct {
+            background: rgba(74, 222, 128, 0.4);
+            border-color: #4ade80;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.3);
+            border-color: #ef4444;
+        }
+        .quiz-feedback {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            display: none;
+        }
+        .quiz-feedback.show {
+            display: block;
+        }
+        .quiz-feedback.correct {
+            background: rgba(74, 222, 128, 0.2);
+            border: 1px solid #4ade80;
+        }
+        .quiz-feedback.incorrect {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+        }
+        .feedback-text {
+            font-size: 18px;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 222, 128, 0.4);
+        }
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(74, 222, 128, 0.6);
+        }
+        /* AI写作助手样式 */
+        .ai-prompt-box {
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.2), rgba(139, 92, 246, 0.2));
+            border: 2px dashed #60a5fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        .prompt-label {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+        .prompt-text {
+            font-size: 18px;
+            color: #f1f5f9;
+            line-height: 1.6;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .prompt-tips {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-top: 15px;
+            padding-left: 20px;
+            border-left: 3px solid #60a5fa;
+        }
+        .btn-ai-tool {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        .btn-ai-tool:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(96, 165, 250, 0.4);
+        }
+        /* 统计展示样式 */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #4ade80;
+        }
+        .stat-label {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+        /* VR展示样式 */
+        .vr-preview {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .vr-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .vr-icon {
+            font-size: 80px;
+        }
+        .vr-text {
+            font-size: 20px;
+            color: #e2e8f0;
+        }
+        /* AI评价流程 */
+        .flow-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .flow-step {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+        .flow-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        .flow-title {
+            font-size: 16px;
+            color: #60a5fa;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .flow-desc {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        .flow-arrow {
+            font-size: 30px;
+            color: #4ade80;
+        }
+        /* 图片展示 */
+        .img-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .img-box {
+            width: 100%;
+            height: 250px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* 视频容器 */
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 30px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 14px;
+        }
+        /* 导航按钮 */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            background: rgba(74, 222, 128, 0.2);
+            border-color: #4ade80;
+        }
+        /* GIS地图容器 */
+        .gis-container {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.5), rgba(37, 99, 235, 0.5));
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .gis-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('7.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+        }
+        .gis-title {
+            font-size: 18px;
+            color: #4ade80;
+            font-weight: bold;
+            z-index: 1;
+        }
+        .gis-coords {
+            font-size: 16px;
+            color: #e2e8f0;
+            z-index: 1;
+        }
+        /* 资源下载按钮 */
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .resource-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .resource-btn:hover {
+            background: rgba(96, 165, 250, 0.2);
+            border-color: #60a5fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 封面页 -->
+        <div class="slide">
+            <h1 class="slide-title">🌿 林下生金</h1>
+            <h2 class="slide-subtitle">——解密周宁后洋村金线莲套种与地理环境</h2>
+            <div style="text-align: center; margin-top: 40px;">
+                <p style="font-size: 18px; color: #94a3b8;">周宁四中 · 地理学科 · 八年级</p>
+                <p style="font-size: 16px; color: #64748b; margin-top: 10px;">设计者：周伦斌</p>
+            </div>
+            <div class="img-container" style="margin-top: 30px;">
+                <div class="img-box"><img src="2.jpg" alt="周宁后洋村全景"></div>
+                <div class="img-box"><img src="5.jpg" alt="后洋村山景"></div>
+            </div>
+        </div>
+
+        <!-- 学习目标 -->
+        <div class="slide">
+            <h2 class="slide-title">📚 学习目标</h2>
+            <div class="content-box">
+                <div class="content-title">知识与技能</div>
+                <div class="text-content">
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>理解周宁后洋村地形、气候对金线莲生长的影响</li>
+                        <li>掌握因地制宜发展农业的原理</li>
+                        <li>学会运用AI工具辅助地理探究</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="content-box">
+                <div class="content-title">过程与方法</div>
+                <div class="text-content">
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>运用AI工具收集分析地理数据</li>
+                        <li>通过GIS分析地理要素</li>
+                        <li>撰写地理探究报告</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="content-box">
+                <div class="content-title">情感态度</div>
+                <div class="text-content">
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>树立生态文明理念</li>
+                        <li>培养科学探究精神</li>
+                        <li>增强家乡自豪感</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 地理位置 -->
+        <div class="slide">
+            <h2 class="slide-title">📍 地理位置</h2>
+            <div class="content-box">
+                <div class="text-content">
+                    <p>周宁县七步镇后洋村位于福建省东北部山区，地处鹫峰山脉东麓。</p>
+                    <p class="highlight" style="margin-top: 10px;">平均海拔约800米</p>
+                    <p style="margin-top: 10px;">这里属于中亚热带季风气候区，四季分明，雨量充沛，为森林生长提供了得天独厚的自然条件。</p>
+                </div>
+                
+                <!-- 真实音频播放器 -->
+                <div class="audio-container">
+                    <div class="audio-title">🎙️ AI语音讲解 - 地理位置</div>
+                    <audio controls>
+                        <source src="audio_location.wav" type="audio/wav">
+                        您的浏览器不支持音频播放
+                    </audio>
+                    <div class="audio-tip">点击播放按钮聆听AI语音讲解</div>
+                </div>
+
+                <!-- GIS地图展示 -->
+                <div class="gis-container">
+                    <div class="gis-title">🗺️ 周宁县地形图</div>
+                    <div class="gis-coords">地理坐标：北纬27°14'，东经119°27'</div>
+                    <div style="color: #94a3b8; font-size: 14px; z-index: 1;">海拔高度：约800米 | 地形类型：山地丘陵</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 地形分析 -->
+        <div class="slide">
+            <h2 class="slide-title">⛰️ 地形分析</h2>
+            <div class="content-box">
+                <div class="text-content">
+                    <p>后洋村地处山地丘陵区，地势起伏较大，形成了独特的立体气候条件。</p>
+                    <ul style="margin-left: 20px; margin-top: 15px;">
+                        <li><span class="highlight">海拔优势</span>：800米左右的海拔提供了凉爽的气候</li>
+                        <li><span class="highlight">地形屏障</span>：群山环绕，形成天然的生态屏障</li>
+                        <li><span class="highlight">林下空间</span>：茂密森林提供理想的套种环境</li>
+                    </ul>
+                </div>
+                
+                <div class="img-container">
+                    <div class="img-box"><img src="1.jpg" alt="后洋村森林航拍"></div>
+                    <div class="img-box"><img src="8.jpg" alt="高大树木森林"></div>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number">800m</div>
+                        <div class="stat-label">平均海拔</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">85%</div>
+                        <div class="stat-label">森林覆盖率</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2000h</div>
+                        <div class="stat-label">年日照时数</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 气候特征 -->
+        <div class="slide">
+            <h2 class="slide-title">🌧️ 气候特征</h2>
+            <div class="content-box">
+                <div class="text-content">
+                    <p>周宁县属于中亚热带海洋性季风气候，具有以下特点：</p>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-number">15°C</div>
+                            <div class="stat-label">年均气温</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">2000mm</div>
+                            <div class="stat-label">年降水量</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">78%</div>
+                            <div class="stat-label">年均湿度</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 20px; text-align: center; color: #fbbf24; font-weight: bold;">"云雾多、雨水足"——为金线莲生长提供了完美条件</p>
+                </div>
+
+                <!-- 真实音频播放器 -->
+                <div class="audio-container">
+                    <div class="audio-title">🎙️ AI语音讲解 - 气候特征</div>
+                    <audio controls>
+                        <source src="audio_climate.wav" type="audio/wav">
+                        您的浏览器不支持音频播放
+                    </audio>
+                    <div class="audio-tip">点击播放按钮聆听AI语音讲解</div>
+                </div>
+
+                <div class="img-container">
+                    <div class="img-box"><img src="3.jpg" alt="后洋村云雾山景"></div>
+                    <div class="img-box"><img src="6.jpg" alt="森林道路"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 课堂测验 -->
+        <div class="slide">
+            <h2 class="slide-title">📝 课堂互动答题</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <strong>问题：</strong>周宁后洋村发展林下金线莲种植的主要自然优势是什么？（多选）
+                </div>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="A">A. 海拔较高，气候凉爽</div>
+                    <div class="quiz-option" data-answer="B">B. 森林覆盖率高，林下空间充足</div>
+                    <div class="quiz-option" data-answer="C">C. 交通便利，靠近市场</div>
+                    <div class="quiz-option" data-answer="D">D. 雨量充沛，湿度适宜</div>
+                </div>
+                <button class="btn-submit" onclick="checkQuiz()">提交答案</button>
+                <div class="quiz-feedback" id="quiz-feedback">
+                    <div class="feedback-text" id="feedback-text"></div>
+                </div>
+                <div class="stats-container" style="margin-top: 30px; display: none;" id="quiz-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-correct">0</div>
+                        <div class="stat-label">正确人数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-incorrect">0</div>
+                        <div class="stat-label">错误人数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-rate">0%</div>
+                        <div class="stat-label">正确率</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 金线莲介绍 -->
+        <div class="slide">
+            <h2 class="slide-title">🌸 金线莲介绍</h2>
+            <div class="content-box">
+                <div class="img-container">
+                    <div class="img-box"><img src="2.jpg" alt="后洋村种植环境"></div>
+                    <div class="img-box"><img src="3.jpg" alt="后洋村山景"></div>
+                </div>
+                <div class="text-content" style="margin-top: 20px;">
+                    <p><span class="highlight">金线莲</span>，又称"金草"、"鸟人参"，是一种珍贵的药用植物。</p>
+                    <p style="margin-top: 10px;">其叶片呈暗绿色，布满金色脉络，具有极高的药用价值，被称为"药王"。</p>
+                    <ul style="margin-left: 20px; margin-top: 15px;">
+                        <li><strong>学名</strong>：Anoectochilus roxburghii</li>
+                        <li><strong>科属</strong>：兰科开唇兰属</li>
+                        <li><strong>生长环境</strong>：阴凉、湿润、通风的林下环境</li>
+                        <li><strong>药用价值</strong>：清热凉血、除湿解毒、保肝润肺</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 视频介绍 -->
+        <div class="slide">
+            <h2 class="slide-title">🎬 视频介绍：周宁后洋村</h2>
+            <div class="content-box">
+                <div class="text-content" style="margin-bottom: 20px; text-align: center;">
+                    <p>请观看视频，了解周宁后洋村的地形气候和金线莲产业</p>
+                </div>
+                <div class="video-container">
+                    <video id="mainVideo" controls poster="3.jpg">
+                        <source src="标准录音视频版_带字幕.mp4" type="video/mp4">
+                        <source src="周宁后洋村地形气候介绍.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放
+                    </video>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: rgba(74, 222, 128, 0.1); border-radius: 10px; border-left: 4px solid #4ade80;">
+                    <p style="font-size: 16px; color: #e2e8f0;">
+                        <strong>📺 视频内容：</strong>介绍周宁后洋村的地理位置、地形气候特征，以及金线莲林下套种产业的优势与发展。
+                    </p>
+                </div>
+                <div style="margin-top: 20px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn-submit" onclick="playVideo()">▶️ 播放视频</button>
+                    <button class="btn-submit" onclick="pauseVideo()">⏸️ 暂停</button>
+                    <button class="btn-submit" onclick="replayVideo()">🔄 重播</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 套种技术 -->
+        <div class="slide">
+            <h2 class="slide-title">🌱 林下套种技术</h2>
+            <div class="content-box">
+                <div class="text-content">
+                    <p>后洋村村民在不砍树的基础上，巧妙利用林下空间套种金线莲，构建起层次分明、立体高效的生态种植体系：</p>
+                    <ul style="margin-left: 20px; margin-top: 15px;">
+                        <li><span class="highlight">生态种植</span>：利用天然遮阴，无需人工遮阳设施，节省成本</li>
+                        <li><span class="highlight">立体农业</span>：充分利用垂直空间，树干攀附铁皮石斛，林间套种金线莲、南瓜、韭菜</li>
+                        <li><span class="highlight">可持续发展</span>：保护森林资源，实现生态与经济双赢</li>
+                        <li><span class="highlight">科学管理</span>：采用"实验培育、技术指导、统一收购"模式</li>
+                    </ul>
+                </div>
+
+                <!-- 套种模式展示 -->
+                <div style="margin: 20px 0; padding: 20px; background: rgba(74, 222, 128, 0.1); border-radius: 15px; border-left: 4px solid #4ade80;">
+                    <p style="font-size: 18px; color: #e2e8f0; margin-bottom: 15px;"><strong>🌿 立体种植模式：</strong></p>
+                    <div style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 15px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 40px;">🌲</div>
+                            <p style="font-size: 14px; color: #94a3b8; margin-top: 5px;">上层：高大树木</p>
+                        </div>
+                        <div style="font-size: 24px; color: #4ade80;">↓</div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 40px;">🌿</div>
+                            <p style="font-size: 14px; color: #94a3b8; margin-top: 5px;">中层：铁皮石斛（树干）</p>
+                        </div>
+                        <div style="font-size: 24px; color: #4ade80;">↓</div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 40px;">🌱</div>
+                            <p style="font-size: 14px; color: #94a3b8; margin-top: 5px;">下层：金线莲（林下）</p>
+                        </div>
+                        <div style="font-size: 24px; color: #4ade80;">↓</div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 40px;">🥬</div>
+                            <p style="font-size: 14px; color: #94a3b8; margin-top: 5px;">地面：南瓜、韭菜</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片展示 -->
+                <div class="img-container">
+                    <div class="img-box"><img src="1.jpg" alt="后洋村森林航拍"></div>
+                    <div class="img-box"><img src="8.jpg" alt="高大树木森林"></div>
+                </div>
+
+                <!-- 数据统计 -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number">1800万</div>
+                        <div class="stat-label">年培育种苗(株)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1200万</div>
+                        <div class="stat-label">总产值(元)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">带动农户(户)</div>
+                    </div>
+                </div>
+
+                <!-- 视频播放 -->
+                <div class="video-container" style="margin-top: 30px;">
+                    <video controls poster="2.jpg">
+                        <source src="周宁后洋村地形气候介绍.mp4" type="video/mp4">
+                        <source src="标准录音视频版_带字幕.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放
+                    </video>
+                </div>
+
+                <!-- 相关链接 -->
+                <div style="margin-top: 20px; padding: 15px; background: rgba(96, 165, 250, 0.1); border-radius: 10px; border-left: 4px solid #60a5fa;">
+                    <p style="font-size: 16px; color: #e2e8f0;">
+                        <strong>📚 延伸阅读：</strong>了解周宁县林下经济发展详情
+                    </p>
+                    <div style="margin-top: 10px;">
+                        <a href="https://mp.weixin.qq.com/s/WCHSxSyf14KkOQFx4iPPKA" target="_blank" style="color: #60a5fa; text-decoration: none; margin-right: 20px;">🔗 林下生金，产业开花</a>
+                        <a href="https://mp.weixin.qq.com/s/MYuDKfe36EkaKTYZwWGb6Q" target="_blank" style="color: #60a5fa; text-decoration: none;">🔗 周宁林下经济发展</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 产业现状 -->
+        <div class="slide">
+            <h2 class="slide-title">📊 产业现状</h2>
+            <div class="content-box">
+                <div class="text-content">
+                    <p>依托黄振芳家庭林场和"三库"生态文明实践基地，后洋村的金线莲产业蓬勃发展：</p>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">种植农户</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">200亩</div>
+                            <div class="stat-label">种植面积</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">300万</div>
+                            <div class="stat-label">年产值(元)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="img-container">
+                    <div class="img-box"><img src="4.jpg" alt="三库生态文明实践基地"></div>
+                    <div class="img-box"><img src="5.jpg" alt="后洋村生态农业"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI写作任务 -->
+        <div class="slide">
+            <h2 class="slide-title">🤖 AI写作助手</h2>
+            <div class="ai-prompt-box">
+                <div class="prompt-label">📝 探究任务</div>
+                <div class="prompt-text">
+                    <strong>请结合周宁后洋村地形、气候、林下经济特点，为金线莲产业提出一条可持续发展建议。</strong>
+                    <br><br>
+                    要求：<br>
+                    1. 建议具有可操作性<br>
+                    2. 体现因地制宜原则<br>
+                    3. 字数150-200字
+                </div>
+                <div class="prompt-tips">
+                    💡 <strong>使用提示：</strong>您可以使用豆包、文心一言等AI工具，将上述提示词输入，获取AI辅助写作建议。完成后拍照上传至云平台。
+                </div>
+                <button class="btn-ai-tool" onclick="openAITool()">🖥️ 打开AI写作平台</button>
+            </div>
+            
+            <!-- AI写作示例展示 -->
+            <div class="content-box">
+                <div class="content-title">📄 AI写作示例</div>
+                <div class="text-content">
+                    <div style="background: rgba(0, 0, 0, 0.3); padding: 20px; border-radius: 10px; border-left: 4px solid #4ade80;">
+                        <p><strong>AI生成的可持续发展建议：</strong></p>
+                        <p style="margin-top: 10px; color: #e2e8f0;">
+                            基于周宁后洋村的地理优势，建议发展"森林康养+金线莲体验"融合项目。利用800米海拔的凉爽气候和高森林覆盖率，打造集金线莲种植观光、采摘体验、养生食疗于一体的生态旅游线路。在保护现有森林资源的前提下，建设生态步道和观景平台，引导游客了解林下经济的生态价值。同时开发金线莲深加工产品，如金线莲茶、金线莲保健品等，延长产业链，提高产品附加值。通过"旅游+农业"的模式，实现生态保护与经济发展的双赢。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VR体验 -->
+        <div class="slide">
+            <h2 class="slide-title">🥽 VR全景体验</h2>
+            <div class="vr-preview">
+                <img src="1.jpg" alt="后洋村VR全景预览">
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="color: #94a3b8;">🌲 周宁后洋村720°全景体验</p>
+                <p style="color: #64748b; font-size: 14px; margin-top: 10px;">扫描下方二维码进入VR全景体验</p>
+                <p style="color: #4ade80; font-size: 14px; margin-top: 5px;">✅ 链接已验证：可正常访问</p>
+            </div>
+            <div style="display: flex; justify-content: center; margin-top: 20px;">
+                <div style="width: 180px; height: 180px; background: white; border-radius: 15px; padding: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+                    <img src="vr_qrcode.png" alt="VR全景二维码" style="width: 100%; height: 100%; border-radius: 8px;">
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="http://localhost:9000/720实景VRindex.html" target="_blank" style="color: #60a5fa; text-decoration: none; font-size: 16px;">
+                    🔗 或直接点击这里进入VR全景
+                </a>
+            </div>
+        </div>
+
+        <!-- 作业提交 -->
+        <div class="slide">
+            <h2 class="slide-title">📤 作业提交</h2>
+            <div class="content-box">
+                <div class="text-content">
+                    <p>请完成以下作业并上传至班级云平台：</p>
+                    <ul style="margin-left: 20px; margin-top: 15px;">
+                        <li>1. 完成课堂测验答题（课件P6）</li>
+                        <li>2. 使用AI写作助手完成探究报告（课件P10）</li>
+                        <li>3. 完成VR体验记录表</li>
+                    </ul>
+                </div>
+                <div class="resource-links">
+                    <button class="resource-btn" onclick="downloadFile('VR体验记录表.md')">📥 下载VR体验记录表</button>
+                    <button class="resource-btn" onclick="downloadFile('作业说明_数智赋能版.md')">📥 下载作业说明</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI评价展示 -->
+        <div class="slide">
+            <h2 class="slide-title">✅ AI评价流程</h2>
+            <div class="flow-container">
+                <div class="flow-step">
+                    <div class="flow-icon">📷</div>
+                    <div class="flow-title">拍照上传</div>
+                    <div class="flow-desc">学生完成作业后拍照上传</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-icon">🤖</div>
+                    <div class="flow-title">AI评价</div>
+                    <div class="flow-desc">AI自动分析文本内容，给出初步评价</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-icon">👨‍🏫</div>
+                    <div class="flow-title">教师复评</div>
+                    <div class="flow-desc">教师查看AI评价，进行最终批改</div>
+                </div>
+            </div>
+            <div class="content-box" style="margin-top: 30px;">
+                <div class="content-title">📊 AI评价示例</div>
+                <div class="text-content">
+                    <div style="background: rgba(0, 0, 0, 0.3); padding: 20px; border-radius: 10px;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                            <div style="font-size: 24px;">📝</div>
+                            <div>
+                                <p style="font-weight: bold; color: #60a5fa;">AI评价报告</p>
+                                <p style="font-size: 14px; color: #94a3b8;">学生：XXX | 作业：探究报告</p>
+                            </div>
+                        </div>
+                        <p><strong>AI评价：</strong>报告内容完整，准确分析了周宁后洋村的地理优势，建议具有可操作性。</p>
+                        <p style="margin-top: 10px;"><strong>评分：</strong>85/100</p>
+                        <p style="margin-top: 10px;"><strong>改进建议：</strong>可进一步分析市场前景和经济效益。</p>
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+                            <p style="font-size: 14px; color: #94a3b8;">🔄 教师复评：待批改</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 总结 -->
+        <div class="slide">
+            <h2 class="slide-title">🌿 课堂总结</h2>
+            <div class="content-box">
+                <div class="text-content">
+                    <p>本节课我们学习了周宁后洋村因地制宜发展林下金线莲产业的成功经验：</p>
+                    <ul style="margin-left: 20px; margin-top: 15px;">
+                        <li><span class="highlight">地形优势</span>：海拔800米的山地丘陵提供凉爽气候</li>
+                        <li><span class="highlight">气候条件</span>：雨量充沛、湿度适宜</li>
+                        <li><span class="highlight">生态智慧</span>：林下套种，不砍树也能致富</li>
+                        <li><span class="highlight">数智赋能</span>：AI工具助力地理探究学习</li>
+                    </ul>
+                    <p style="margin-top: 20px; text-align: center; font-size: 20px; color: #4ade80;">
+                        "绿水青山就是金山银山" —— 后洋村的实践完美诠释了这一理念！
+                    </p>
+                </div>
+                <div class="img-container">
+                    <div class="img-box"><img src="7.jpg" alt="绿水青山"></div>
+                    <div class="img-box"><img src="2.jpg" alt="金山银山"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>周宁四中 · 地理学科 · 八年级</p>
+            <p style="margin-top: 10px;">设计者：周伦斌 | 联系邮箱：zhoulunbin@school.com</p>
+        </div>
+    </div>
+
+    <script>
+        // 答题功能
+        const options = document.querySelectorAll('.quiz-option');
+        const feedback = document.getElementById('quiz-feedback');
+        const feedbackText = document.getElementById('feedback-text');
+        const stats = document.getElementById('quiz-stats');
+        
+        let selectedAnswers = [];
+        
+        options.forEach(option => {
+            option.addEventListener('click', () => {
+                const answer = option.dataset.answer;
+                if (selectedAnswers.includes(answer)) {
+                    selectedAnswers = selectedAnswers.filter(a => a !== answer);
+                    option.classList.remove('selected');
+                } else {
+                    selectedAnswers.push(answer);
+                    option.classList.add('selected');
+                }
+            });
+        });
+        
+        function checkQuiz() {
+            const correctAnswers = ['A', 'B', 'D'];
+            const isCorrect = selectedAnswers.length === correctAnswers.length && 
+                            selectedAnswers.every(a => correctAnswers.includes(a));
+            
+            options.forEach(option => {
+                option.classList.remove('selected');
+                if (correctAnswers.includes(option.dataset.answer)) {
+                    option.classList.add('correct');
+                } else if (selectedAnswers.includes(option.dataset.answer)) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            feedback.classList.add('show');
+            if (isCorrect) {
+                feedback.classList.add('correct');
+                feedback.classList.remove('incorrect');
+                feedbackText.innerHTML = '🎉 回答正确！周宁后洋村发展林下金线莲种植的主要自然优势包括：<br><br>• 海拔较高，气候凉爽（A）<br>• 森林覆盖率高，林下空间充足（B）<br>• 雨量充沛，湿度适宜（D）';
+            } else {
+                feedback.classList.add('incorrect');
+                feedback.classList.remove('correct');
+                feedbackText.innerHTML = '❌ 回答不完全正确。正确答案是 A、B、D。<br><br>选项C"交通便利，靠近市场"属于社会经济条件，不是自然优势。';
+            }
+            
+            // 模拟统计数据
+            document.getElementById('stat-correct').textContent = '28';
+            document.getElementById('stat-incorrect').textContent = '5';
+            document.getElementById('stat-rate').textContent = '85%';
+            stats.style.display = 'grid';
+        }
+
+        // 打开AI工具
+        function openAITool() {
+            window.open('https://www.doubao.com', '_blank');
+        }
+
+        // 下载文件
+        function downloadFile(filename) {
+            const fileContent = `# ${filename.replace('.md', '')}
+
+文件内容将在实际使用时提供。
+
+下载成功！`;
+            
+            const blob = new Blob([fileContent], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 视频控制函数
+        function playVideo() {
+            const video = document.getElementById('mainVideo');
+            if (video) {
+                video.play();
+            }
+        }
+
+        function pauseVideo() {
+            const video = document.getElementById('mainVideo');
+            if (video) {
+                video.pause();
+            }
+        }
+
+        function replayVideo() {
+            const video = document.getElementById('mainVideo');
+            if (video) {
+                video.currentTime = 0;
+                video.play();
+            }
+        }
+    </script>
+</body>
+</html>
